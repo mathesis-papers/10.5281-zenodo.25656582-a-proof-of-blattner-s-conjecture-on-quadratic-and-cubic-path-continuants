@@ -5,13 +5,15 @@
 We prove Marcel Blattner’s Conjecture 5.3 (arXiv:2611.28952v1, §5, p. 13) by mirror congruences and spectral bounds, counting exactly 3·2^(K−1) quadratic sign words and excluding cubics on paths of 2^K−1 vertices for K ≥ 4. We give the count for each matching polynomial and each pair of endpoint signs. In particular, a quadratic with linear coefficient ±2 determines both endpoint signs.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25656583](https://doi.org/10.5281/zenodo.25656583)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25656582](https://doi.org/10.5281/zenodo.25656582)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [blattner-quadratic-cubic-continuants](https://mathesis-omega-research.apps.chrono-ai.fun/papers/blattner-quadratic-cubic-continuants?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A proof of Blattner's conjecture on quadratic and cubic path continuants. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/blattner-quadratic-cubic-continuants?version=2
+Haobo Ma, Wenlin Zhang (2026). A proof of Blattner's conjecture on quadratic and cubic path continuants. Mathesis, version 2. https://doi.org/10.5281/zenodo.25656583
 
 ## Statement progress
 
