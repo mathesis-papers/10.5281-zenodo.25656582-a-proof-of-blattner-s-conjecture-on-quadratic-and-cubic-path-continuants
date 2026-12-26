@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A proof of Blattner's conjecture on quadratic and cubic path continuants},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Signed paths; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\formal}[2]{\href{https://github.com/the-omega-institute/trureturing/blob/0d43bc93103508a61121b3c3b5ad69563ffdd390/D5/S3/Combinatorics/SpectralGraph/Blattner/Blattner#1.lean}{\texttt{#2}}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A proof of Blattner's conjecture on quadratic and cubic path continuants}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Marcel Blattner's Conjecture 5.3 (arXiv:2611.28952v1, \S5,
+p.~13) by mirror congruences and spectral bounds, counting exactly
+$3\cdot2^{K-1}$ quadratic sign words and excluding cubics on paths
+of $2^K-1$ vertices for $K\ge4$.
+We give the count for each matching polynomial and each pair of endpoint signs.
+In particular, a quadratic with linear coefficient $\pm2$ determines
+both endpoint signs.
+\end{abstract}
+
+\section{The question and the count}
+For an ordered sequence $s$ of $m-1$ signs, let $D_s(x)=D_m(x)$, where
+$D_0=D_1=1$ and $D_j=D_{j-1}+s_{j-1}xD_{j-2}$ for $2\le j\le m$.
+Take $u_i\in\{1,\mathrm i\}$ with $u_i^2=s_i$. Write $T_m(u)$ for the
+tridiagonal matrix with diagonal zero and upper and lower diagonals
+$u$ and $-u$. Corless observed the missing multiplicity nine at order
+fifteen \cite[\S5, p.~14360:9]{C}. Blattner asks for a uniform
+explanation \cite[Conjecture 5.3, p.~13]{B}.
+\begin{quote}
+\textquotedblleft Let $m=2^K-1$ with $K\ge4$. Then there are exactly $3\cdot2^{K-1}$
+sequences $s\in\{-1,1\}^{m-1}$ with $\deg D_s=2$, and none with
+$\deg D_s=3$. In particular, the eigenvalue zero of $T_m(u)$ never
+has multiplicity $m-6$.\textquotedblright
+\end{quote}
+Blattner settled two of eight mirror patterns and checked the remaining
+six through $K=6$ \cite[Table~1 and Remark~5.4]{B}. We show why the
+list of quadratics at $m=31$ persists. The key step is to force cancellation
+in consecutive pairs of signs outside the central pair for the two
+remaining patterns that contribute quadratics.
+\begin{theorem}\label{main}
+For integers $K\ge4$ put $m=2^K-1$. Among the ordered words
+$s\in\{-1,1\}^{m-1}$, the matching polynomials
+$D_s=\sum_M x^{|M|}\prod_{i\in M}s_i$ (sum over matchings of the
+$m$-vertex path) of degree two or three have precisely the following
+distribution, with independent $\epsilon,\delta,\eta\in\{-1,1\}$.
+\[
+\begin{array}{lcc}
+\toprule
+D_s & (s_1,s_{m-1}) & \text{words per polynomial and pair}\\
+\midrule
+(1+2\epsilon x)^2 & (\eta,\eta) & 2^{K-3}\\
+1+2\delta x^2 & (\eta,-\eta)& 2^{K-3}\\
+1+2\epsilon x+2\delta x^2 & (-\epsilon\delta,-\epsilon\delta)&2^{K-3}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+Expanding the characteristic determinant at the last row gives
+$\det(\lambda I-T_m(u))=\lambda^mD_s(\lambda^{-2})$
+\cite[Proposition 2.1]{C}, \cite[Lemma 2.1]{A}. Each row has four choices of polynomial and endpoint pair,
+giving $2^{K-1}$ words per row. The determinant's lowest power
+is $m-2\deg D_s$. Thus the theorem gives all three assertions and
+answers the first request of \cite[\S7(2), p.~14]{B}. The classification
+of all degrees at arbitrary orders, also raised in \cite[\S7, p.~8]{A},
+remains outside this result.
+
+\section{Mirror pairs}
+Put $L=2^{K-1}$, $h=L-1$. By \cite[Lemma 2.4]{A}, $D_s\equiv1\bmod 2$.
+A word of degree at most three has a label $abc$ given by
+\[
+ D_s\equiv1+2(ax+bx^2+cx^3)\pmod4,\qquad a,b,c\in\{0,1\}.
+\]
+For $1\le i\le h$ let $\rho_i$ indicate unequal signs at $i,m-i$,
+with the indicator reversed for $i=h$. Then in $\mathbb F_2$
+\begin{equation}\label{mirror}
+ \rho_i=a+b\binom{i+1}{2}+c\binom{i+2}{4}.
+\end{equation}
+Indeed, writing $f_j$ for the all-positive polynomial on $j$ vertices,
+a sign change at $i$ contributes $2xf_{i-1}f_{m-1-i}$ modulo four,
+by selecting that edge. Compare with a word of polynomial one from
+\cite[Theorem 2.2]{A}, whose mirror indicators are zero.
+After division by two we obtain Blattner's equation
+\cite[(18), p.~12]{B},
+$ax+bx^2+cx^3=\sum_i\rho_i xf_{i-1}f_{m-1-i}$ over $\mathbb F_2$.
+Set $x=t/(1+t)^2$. The recurrence gives $f_{j-1}=(1+t^j)/(1+t)^j$.
+Multiply by $(1+t)/t$ and reduce modulo $t^L$. Since
+$(1+t)^{m+1}=1+t^{2L}$, the right side becomes
+$\sum_i\rho_i(1+t^i)$. Reading coefficient $i$ proves \eqref{mirror}.
+
+Write $\rev$ for reversal. At label $000$ the word is
+$(v,e,-e,\rev v)$, $e=\pm1$, so $D_s=D_v^2$ by cancellation at
+the middle vertex \cite[Lemma 2.3]{A}, \cite[Theorem 4.2]{C}.
+By \cite[Proposition 5.2, p.~12]{B}, $D_v$ is linear exactly for
+$v=(w,\epsilon,\epsilon,-\rev w)$ with $D_w=1$, giving
+$D_v=1+2\epsilon x$. There are $2^{K-3}$ choices of $w$
+by \cite[Theorem 2.2 and (3)]{A}. This classification of words
+with polynomial one also follows from Shen \cite[Theorem 6.1]{S}.
+Both endpoints of $s$ equal the initial sign of $w$, which is nonempty
+even for $K=4$. Negation pairs the choices of $w$ with opposite initial
+signs. The two choices of $e$ therefore give the first row. Label $100$ gives $(v,e,e,-\rev v)$.
+Its even part is $D_v(x)D_v(-x)$, so $\deg D_v\le1$.
+As shown in \cite[Remark 5.4]{B}, the linear case forces an odd
+term of degree $2^{K-2}+1>3$, and $D_v=1$ gives degree one.
+
+\paragraph{Boundary levels.}
+For $K=4,5,6$ we check the other six labels by exact arithmetic.
+Choose the first $h$ signs freely and reflect by \eqref{mirror}.
+Let $z_i$ flip pair $i$ from its choice with positive left sign.
+The vector of coefficients above degree three divided by four, modulo
+two, is affine in $z$. Divisibility by four is checked at $z=0$
+and is invariant under paired flips. Indeed each selected edge in
+pair $i$ contributes a factor $1-2z_i$. Terms involving three flips
+vanish modulo eight. For distinct $i,j$ the mixed term is four
+times a sum over matchings with a marked edge from each pair.
+Reflection pairs these marked matchings without fixed points, so this
+term vanishes too. A repeated bit satisfies $z_i^2=z_i$.
+
+Evaluate at zero and the unit vectors, subtract the constant vector
+to get the columns and solve for zero over $\mathbb F_2$. For each
+solution recompute the integer recurrence. The entries give solution
+counts before and after requiring the high coefficients to vanish
+over $\mathbb Z$.
+\[
+\begin{array}{c|rrr}
+K&4&5&6\\\hline
+010&32/8&512/16&32768/32\\
+110&16/8&32/16&128/32\\
+\text{each label with }c=1&0/0&0/0&0/0
+\end{array}
+\]
+The survivors for $010$ and $110$ give the second and third rows of
+Theorem~\ref{main}, respectively, including their endpoint counts. The accompanying \texttt{check.py} implements this calculation.
+
+\section{The two quadratic residues}
+Now $K\ge7$. Put $G=2^{K-3}$, $q=G-1$, $r=2q+1$, so $h=2r+1$.
+For $0\le j<2r+1$ group the signs into consecutive pairs and put
+\[
+ d_j=-s_{2j+1}-s_{2j+2},\qquad
+ B_j=s_{2j+2}s_{2j+3}\quad(0\le j<2r).
+\]
+We use the parity decomposition behind Blattner's doubling rule
+\cite[Proposition 5.1 and Remark 5.4]{A}, allowing nonzero $d_j$.
+Then $D_s=\det(I-xE)$ where $E$ is symmetric tridiagonal with diagonal
+$d_j$ and off-diagonal entries $1$ or $\mathrm i$ according as $B_j=1$
+or $-1$. Indeed, order the vertices of $T_m$ by parity. Its square on
+the even vertices has diagonal $d_j$ and off-diagonal products $B_j$.
+Block elimination in $\lambda I-T_m$ gives $\lambda\det(\lambda^2 I-E)$,
+since a tridiagonal determinant depends only on those products and the
+diagonal.
+
+\paragraph{Residue reductions.}
+We use the following intermediate results from the linked Lean proofs.
+All concern sign words with $\deg D_s\le3$ at these levels. The bits
+are the coefficients of $(D_s-1)/2$ modulo two as above. The files
+index signs starting at zero, so entry $i$ there means $s_{i+1}$ here.
+\begin{itemize}
+\item For $c=1$ there are no such words
+(\formal{CubicUniform}{cubic\_label\_exclusion}).
+\item For $110$ the cubic coefficient vanishes by
+\formal{QuadraticResidueStructure}{quadratic\_true\_coeff\_three\_zero}.
+The label forces degree at least two, so
+\formal{QuadraticResidueStructure}{pairCancellation\_true\_of\_degree\_two}
+gives $d_j=0$ for $0\le j<r$.
+\item For $010$ normalize $s_{2r+1}=1$ by negating all signs if necessary.
+This replaces $x$ by $-x$ and preserves the label. By
+\formal{WordEndpoint}{quadratic\_false\_large\_left\_structure},
+\begin{equation}\label{local}
+ s_{2r+1-i}=s_i\quad(1\le i\le2q),\qquad
+ B_{2j}+B_{2j+1}=0\quad(0\le j<q).
+\end{equation}
+Also $8\mid [x^3]D_s$, trivially in degree two and by
+\formal{SixBoundary}{degree\_three\_remaining\_large} in degree three.
+\end{itemize}
+Here one may extend $s$ arbitrarily by signs beyond the last edge
+and set $k=K-3$ in the linked statements. In particular the index $4G-3-(i-1)$ in the first
+conclusion for $010$ becomes $4G-1-i=2r+1-i$ here.
+These reductions use the same paired flips as the boundary calculation.
+For example, for $110$ the prefix equations for the flip columns give
+$\mathbf1_{d_j\ne0}=([x^3]D_s/4)\mathbf1_{j\ {\rm even}}\bmod 2$
+on the left after normalization, as in the proof of the second
+reduction. A nonzero bit would give $G$ nonzero left diagonals.
+The trace bound below allows at most six. The reduction for $010$
+also uses a congruence modulo sixteen to exclude the opposite
+reflection within the left half.
+
+For either label $a10$, \eqref{mirror} says the reflected pair of
+pair $j<r$ is its reversal multiplied by $(-1)^{a+j+1}$.
+The central pair is $(e,(-1)^{a+1}e)$ with $e=s_{2r+1}$.
+Consequently
+\begin{equation}\label{reflect}
+ d_{2r-j}=(-1)^{a+j+1}d_j\ (j<r),\quad
+ B_{2r-1-j}=-B_j\ (j<r-1),\quad B_{r-1}=B_r=:\beta.
+\end{equation}
+If $N$ counts nonzero $d_j$ for $j<r$, then
+$\tr E^2=8N+4a+4\beta$. Each eigenvalue has modulus strictly
+less than four. Indeed the absolute row sums are at most four,
+and equality in the maximum-coordinate bound for an eigenvector
+would propagate maximal modulus to an endpoint of row sum at most
+three. At most three eigenvalues are nonzero, counted with multiplicity,
+so $8N-4\le\tr E^2<48$ and $N\le6$.
+
+\section{Why the remaining pairs cancel}
+Consider $010$. Here $d_r=0$. In \eqref{local} take $j=(q-1)/2$.
+Since $s_{2q}=s_{2q+3}$, we have $s_{2q+1}=-s_{2q+2}$. Thus
+$d_q=0$ and $d_{2q-j}=d_j$ for $j<q$. In particular $N$ is even.
+The trace $t$ of $E$ equals four times the sum of $d_j$ for odd
+$j<q$ by \eqref{reflect}, so $8\mid t$.
+
+Suppose some even-indexed left diagonal is nonzero. Then $N=2,4$ or
+$6$, and $N\ge4$ if $t\ne0$. Write
+$D_s=1-tx+ux^2+vx^3$. Padding the nonzero eigenvalues with zeros
+to three gives the roots of
+\[
+ P(z)=z^3-tz^2+uz+v,\qquad u=t^2/2-4N-2\beta,\qquad 8\mid v,
+\]
+by the trace of $E^2$. Hence $|t|<12$ and $P(-4)<0<P(4)$. Indeed nonreal roots occur
+in conjugate pairs, whose factors have positive product at real arguments.
+If $t\ne0$ we can negate all signs to take $t=8$. Each root then
+has positive real part, so their product is positive and $v\le-8$.
+But $u\le18$ gives $P(4)=-64+4u+v\le0$. Thus $t=0$, and
+$|v|<64-16N-8\beta$. Only $N=2$ or $(N,\beta)=(4,-1)$ remain.
+
+\paragraph{Bounds from the positive edges.}
+The real parts of the eigenvalues lie between the extreme eigenvalues
+of $(E+E^*)/2$, by taking the inner product with an eigenvector.
+This real matrix retains just the edges with $B_j=1$.
+By \eqref{local} and \eqref{reflect} every odd site except $r$ has
+just one retained edge. If $\beta=-1$, site $r$ is isolated, so
+each component has at most three sites. Its largest absolute eigenvalue
+is at most $2+\sqrt2$ by the diagonal bound and the norm of the
+three-site adjacency matrix. For $(N,\beta)=(4,-1)$, $v=0$ and
+the roots include $\sqrt{14}>2+\sqrt2$, a contradiction.
+
+Now $N=2$. The two nonzero left diagonals are at reflected even
+sites with equal value. All odd diagonals vanish. For $\beta=1$
+use positive weights $1$ at even sites, $2/3$ at $r$ and $1/3$
+at other odd sites. Each absolute row sum weighted by the ratios
+of neighbor weight to site weight is at most three. At an odd site this follows from its retained degree,
+and an even site has at most one neighbor of weight $2/3$.
+Applying the maximum-coordinate bound after diagonal scaling, all real
+roots lie in $[-3,3]$, impossible since $u=-10$ and
+$P(3)-P(-3)<0$.
+
+For $\beta=-1$ each component is a star with at most two leaves
+of diagonal zero and center of diagonal $0$ or $\pm2$.
+Its eigenvalues have modulus at most $1+\sqrt3<11/4$
+by solving $z(z-d)=k$ for center diagonal $d$ and $k$ leaves
+(the remaining eigenvalues are zero). Since $u=-6$,
+$P(-11/4)\le0\le P(11/4)$ gives $|v|\le275/64<8$.
+Thus $v=0$ and the roots include both $\pm\sqrt6$.
+For either extreme to reach magnitude $\sqrt6$, the Hermitian
+part needs a center of the corresponding sign with two leaves,
+since $1+\sqrt2<\sqrt6$. The two left centers have the same
+diagonal and the two right centers the opposite one.
+The outer edges of the two left centers (those facing away
+from $q$) are either both absent at the block ends or have equal
+products by \eqref{local}. Indeed $B_j=B_{2q-1-j}$ for $j<q-1$.
+Their right counterparts have opposite products by \eqref{reflect}.
+Thus on one side neither center can have two leaves, a contradiction.
+
+\paragraph{The remaining diagonals.}
+All even-indexed diagonals now vanish by reflection.
+Eliminate the even sites of $I-xE$, whose principal block is the
+identity. At odd site $2j+1$ the new diagonal is
+$1-xd_{2j+1}-x^2(B_{2j}+B_{2j+1})$, and the new edge product
+to the next odd site is $x^4 B_{2j+1}B_{2j+2}$.
+The quadratic term vanishes except at $r$, by \eqref{local} and
+\eqref{reflect}. Left and right blocks are reversals with equal
+diagonals and equal internal edge products, while the products
+incident to the center are opposite. Expanding at the center gives
+\[
+ D_s=(1-2\beta x^2)H(x)^2,
+\]
+where $H$ is the left block determinant. Its constant term is one,
+so $\deg D_s\le3$ forces $H=1$. Through degree two, $H$ agrees
+with the product of its diagonal entries because the edge terms
+start in degree four. The linear and quadratic coefficients therefore
+give $\sum d_i=\sum_{i<j}d_i d_j=0$ over odd left sites.
+Hence $\sum d_i^2=0$, proving cancellation of every left pair.
+
+\section{Counting the lifts}
+We now have $d_j=0$ for $j<r$ for both labels $a10$.
+Write the left pairs as $(p_j,-p_j)$ and put
+$w_{j+1}=-B_j=p_jp_{j+1}$ for $0\le j<r-1$.
+Let $F=D_w$ and $R=D_{(w,-\beta,-\beta,-\rev w)}$.
+By \eqref{reflect}, setting the central diagonal of $E$ to zero
+gives determinant $R(x^2)$ for $I-xE$. Restoring it gives
+\[
+ D_s=R(x^2)+2ae xF(x^2)F(-x^2).
+\]
+Thus $\deg R\le1$ by the even part. The coefficient of $x$ in $R$
+is $-2\beta$, so \cite[Proposition 5.2]{B} gives $F=1$ and
+$R(x)=1-2\beta x$. Conversely choose any $w$ on $r=2^{K-2}-1$
+vertices with $F=1$, and choose $p_0,e$ freely. The products
+$p_jp_{j+1}$ recover the left pairs, and the prescribed center and
+reflections determine the entire word. The same determinant formula
+gives $1+2ae x-2\beta x^2$, which indeed has label $a10$.
+
+There are $2^{K-3}$ choices of $w$ by \cite[Theorem 2.2]{A}.
+For fixed $w,e$, reversing the sign of $p_0$ negates every $p_j$
+and switches $\beta=-p_{r-1}e$. For fixed $\delta=-\beta$,
+there are therefore two lifts per $w$ when $a=0$ and one for
+each fixed $\epsilon=e$ when $a=1$.
+
+To recover the endpoint signs, note that $\prod_i w_i=-1$.
+Indeed $w$ is a fold $(v,f,-f,\rev v)$, so the signs of $v$
+occur twice and the middle two contribute $-1$. Telescoping
+$\prod_{j=0}^{r-2}p_jp_{j+1}$ now gives $p_0=-p_{r-1}=-\delta e$.
+The last sign of $s$ is $(-1)^{a+1}p_0$ by reflection.
+For $a=0$ the two choices of $e$ give the two opposite endpoint
+pairs once each. For $a=1$ both endpoints equal $-\delta\epsilon$.
+This proves the last two rows of Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Formal scope.}
+The Lean theorem \formal{Conjecture}{BlattnerConjecture.result}
+covers the total quadratic count, absence of cubics and exclusion
+of algebraic multiplicity $m-6$ for all $K\ge4$. Its Boolean
+entries encode $+1,-1$ by true and false. The counts by polynomial and endpoint signs refine the total.
+The proof uses the intermediate Lean results specified in Section~3
+and the spectral and counting arguments in Sections~4 and~5.
+The finite computation in Section~2 concerns only $K=4,5,6$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{A} Marcel Blattner, \emph{Nilpotent skew-symmetric tridiagonal Bohemian matrices: a proof of Corless's conjecture}, 2026.
+\href{https://arxiv.org/pdf/2611.25266v1}{arXiv:2611.25266v1}.
+\bibitem{B} Marcel Blattner, \emph{Nilpotent tridiagonal matrices with entries in $\{-1,0,1\}$}, 2026.
+\href{https://arxiv.org/pdf/2611.28952v1}{arXiv:2611.28952v1}.
+\bibitem{C} Robert M. Corless, \emph{Skew-symmetric tridiagonal Bohemian matrices},
+Maple Transactions \textbf{1} (2021), no.~2, Article 14360.
+\href{https://doi.org/10.5206/mt.v1i2.14360}{doi:10.5206/mt.v1i2.14360}.
+\bibitem{S} Ao Shen, \emph{A Converse to the Recursive Nilpotence Construction for Skew-Symmetric Tridiagonal Bohemian Matrices},
+Maple Transactions \textbf{6} (2026), no.~3, Article 27257.
+\href{https://doi.org/10.5206/mt.v6i3.27257}{doi:10.5206/mt.v6i3.27257}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
